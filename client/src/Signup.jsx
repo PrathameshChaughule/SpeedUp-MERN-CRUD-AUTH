@@ -27,7 +27,8 @@ const Signup = () => {
             })
             nav('/')
         } catch (error) {
-            console.log(error);
+            console.log(error.response.data);
+            alert(error.response.data.message)
         }
     }
     return (

@@ -16,7 +16,9 @@ const Login = () => {
     const handleSubmit = async (e) => {
         e.preventDefault()
         try {
-            const res = await axios.post(`${import.meta.env.VITE_API_URL}/login`, form);
+            const res = await axios.post(`${import.meta.env.VITE_API_URL}/login`, form, {
+                withCredentials: true
+            });
             alert(res.data.message)
             localStorage.setItem("token", res.data.token)
             setForm({
@@ -25,41 +27,16 @@ const Login = () => {
             })
             nav('/admin')
         } catch (error) {
-            console.log(error);
+            console.log(error.response.data);
+            alert(error.response.data.message)
+            setForm({
+                "useremail": "",
+                "userpassword": ""
+            })
         }
     }
 
-    // const handleSubmit = async (e) => {
-    //     e.preventDefault();
-    //     try {
-    //         const res = await axios.post(
-    //             'http://127.0.0.1:3000/api/login',
-    //             form,
-    //             {
-    //                 headers: { 'Content-Type': 'application/json' },
-    //                 validateStatus: function (status) {
-    //                     // Accept all status codes as "successful"
-    //                     return status >= 200 && status < 600;
-    //                 }
-    //             }
-    //         );
 
-    //         // Now all responses, even 400/404, come here
-    //         console.log(res.data); // your backend JSON
-    //         alert(res.data.message);
-
-    //         if (res.status === 200) {
-    //             // Success case
-    //             localStorage.setItem("token", res.data.token);
-    //             setForm({ useremail: "", userpassword: "" });
-    //             // redirect if needed
-    //         }
-
-    //     } catch (error) {
-    //         // Only network errors or real exceptions come here
-    //         console.log("Network or unexpected error:", error.message);
-    //     }
-    // }
     return (
         <div
             style={{

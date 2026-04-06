@@ -2,7 +2,7 @@ import React from 'react'
 import { Navigate, Outlet } from 'react-router-dom'
 import { jwtDecode } from "jwt-decode";
 
-const ProtectedRoute = () => {
+const ProtectedRoute = ({ allowedRoles }) => {
     const isAuth = localStorage.getItem("token");
 
     if (!isAuth) return <Navigate to='/' />
@@ -10,7 +10,7 @@ const ProtectedRoute = () => {
     const decoded = jwtDecode(isAuth)
 
     return (
-        decoded.role === "admin" ? <Outlet /> : <Navigate to='/' />
+        allowedRoles.includes(decoded.role) ? <Outlet /> : <Navigate to='/unauth' />
     )
 }
 
