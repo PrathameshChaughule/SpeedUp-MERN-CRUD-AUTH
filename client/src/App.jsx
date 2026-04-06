@@ -5,11 +5,45 @@ import ProtectedRoute from './ProtectedRoute'
 import Dashboard from './Dashboard'
 import Form from './form'
 import Unauthorized from './Unauthorized'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import axios from 'axios'
 
 function App() {
   const [user, setUser] = useState({})
-  const [loading, setLoading] = useState(false)
+  const [loading, setLoading] = useState(true)
+
+  useEffect(() => {
+    const checkUser = async () => {
+      const token = localStorage.getItem('token');
+
+      if (!token) {
+        setLoading(false);
+        setUser(null);
+        return;
+      }
+
+      try {
+        const res = await axios.get(`${import.meta.env.VITE_API_URL}/profile`, {
+          headers: {
+            Authorization: `Bearer ${token}`
+          }
+        });
+
+        setUser(res.data.data);
+
+      } catch (err) {
+        localStorage.removeItem('token');
+        setUser(null);
+        console.log(err)
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    checkUser();
+
+  }, []);
+
 
   return (
     <BrowserRouter>

@@ -1,8 +1,9 @@
 import axios from 'axios'
+import { jwtDecode } from 'jwt-decode'
 import React, { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 
-const Login = () => {
+const Login = ({ setUser }) => {
     const [form, setForm] = useState({
         useremail: "",
         userpassword: ""
@@ -20,6 +21,8 @@ const Login = () => {
                 withCredentials: true
             });
             alert(res.data.message)
+            const decoded = jwtDecode(res.data.token)
+            setUser(decoded)
             localStorage.setItem("token", res.data.token)
             setForm({
                 "useremail": "",

@@ -75,4 +75,31 @@ const login = async (req, res) => {
 }
 
 
-module.exports = {userCreate, login}
+const profile = async (req, res) => {
+    try {
+        const id = req.user.id
+        const user = await userSchema.findById(id)
+
+        if(!user){
+            return res.status(401).json({
+                success: false,
+                message: "User Not Found"
+            })
+        }
+
+        return res.status(200).json({
+            success: true,
+            message: "User Exists",
+            data: user
+        })
+    } catch (error) {
+        return res.status(500).json({
+            success: false,
+            message: "Internal Server Error",
+            error: error
+        })
+    }
+}
+
+
+module.exports = {userCreate, login, profile}
